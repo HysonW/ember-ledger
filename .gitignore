@@ -1,0 +1,13 @@
+# Local preview / debug files
+tools/_edge_*/
+tools/_*.mjs
+tools/_*.html
+screenshots/_test_*.png
+docs/_simulation_raw.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
