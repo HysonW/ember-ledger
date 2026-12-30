@@ -4,7 +4,7 @@
 
 面向游戏数值策划实习的垂直切片作品：可玩的牌局、同源的自动模拟器、可以现场改参数的“数衡台”，以及把推导与调参过程写清楚的设计手记。
 
-> **在线试玩**：部署到 GitHub Pages 后为 `https://<你的 GitHub 用户名>.github.io/ember-ledger/`  
+> **在线试玩**：https://hysonw.github.io/ember-ledger/  
 > 建议使用电脑浏览器；页面也适配手机，但手机手牌区需要左右滑动。
 
 ![牌局界面](screenshots/play.png)
@@ -111,7 +111,7 @@ npm run snapshot    # 重新生成 src/snapshot.js（约 20 秒）
 1. 在 GitHub 新建 public 仓库，例如 `ember-ledger`。
 2. 把本目录的全部文件 push 到 `main` 分支。**注意保持 `index.html` 在仓库根目录**，不要多套一层文件夹。
 3. 仓库 `Settings → Pages → Build and deployment` 选择 `Deploy from a branch`，分支 `main`，目录 `/ (root)`，保存。
-4. 等待 Actions / Pages 完成，访问 `https://<你的 GitHub 用户名>.github.io/ember-ledger/`。
+4. 等待 Actions / Pages 完成，访问 `https://hysonw.github.io/ember-ledger/`。
 5. 如果替换了自己的封面 / 改完数值，重新截图并运行 `npm run snapshot` 后再提交。
 
 仓库已包含 `.nojekyll`，无需 Jekyll 配置。也可以用 Vercel / Cloudflare Pages 导入同一个仓库，Build command 留空、输出目录为根目录。
