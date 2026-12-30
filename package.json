@@ -1,0 +1,14 @@
+{
+  "name": "ember-ledger",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "余烬账簿：一个把公式、取舍和数值验证放在台面上的原创卡牌 Demo。",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "simulate": "node src/simulator.js 500",
+    "snapshot": "node tools/build-snapshot.mjs"
+  },
+  "license": "MIT"
+}
