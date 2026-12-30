@@ -1,4 +1,5 @@
 # Local preview / debug files
+.netlify/
 tools/_edge_*/
 tools/_*.mjs
 tools/_*.html

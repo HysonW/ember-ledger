@@ -4,7 +4,7 @@
 
 面向游戏数值策划实习的垂直切片作品：可玩的牌局、同源的自动模拟器、可以现场改参数的“数衡台”，以及把推导与调参过程写清楚的设计手记。
 
-> **在线试玩**：https://hysonw.github.io/ember-ledger/  
+> **在线试玩**：https://hysonw-ember-ledger.netlify.app/  
 > 建议使用电脑浏览器；页面也适配手机，但手机手牌区需要左右滑动。
 
 ![牌局界面](screenshots/play.png)
@@ -104,24 +104,32 @@ npm run snapshot    # 重新生成 src/snapshot.js（约 20 秒）
 
 如果只想调整数值：改 `src/content.js`（卡牌、敌人、初始牌组与配置的唯一来源），再跑一次 `npm run snapshot` 和 `npm test`。
 
-## 部署到 GitHub Pages
+## 在线地址与更新部署
 
-这是一个**纯静态站点，无需构建**。仓库自带官方 Pages 工作流 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)。（当前仓库：<https://github.com/HysonW/ember-ledger>，在线试玩：<https://hysonw.github.io/ember-ledger/>。）
+这是一个**纯静态站点，无需构建**。
 
-1. 把本目录的全部文件 push 到 `main` 分支。**注意保持 `index.html` 在仓库根目录**，不要多套一层文件夹。
-2. 仓库 `Settings → Pages → Build and deployment → Source` 选择 **GitHub Actions**（本仓库已设置）。
-3. 工作流 `Deploy Ember Ledger to GitHub Pages` 会在 push 到 `main` 或手动 `workflow_dispatch` 时运行：checkout → configure-pages → upload-pages-artifact → deploy-pages。
-4. 等待工作流转绿，访问 `https://hysonw.github.io/ember-ledger/`。
-5. 如果替换了自己的封面 / 改完数值，重新截图并运行 `npm run snapshot` 后再提交。
+- 在线试玩：<https://hysonw-ember-ledger.netlify.app/>
+- 源码仓库：<https://github.com/HysonW/ember-ledger>
+- 当前托管：**Netlify**（静态直传）。部署目录为仓库根目录，`index.html` 必须在根目录。
 
-仓库已包含 `.nojekyll`，无需 Jekyll 配置。如果不用 Actions，也可以把 Pages 来源改为 `Deploy from a branch`、分支 `main`、目录 `/ (root)`。也可以用 Vercel / Cloudflare Pages 导入同一个仓库，Build command 留空、输出目录为根目录。
+在已登录 Netlify CLI 的电脑上更新线上版本：
+
+```bash
+npm test
+npm run snapshot    # 仅当修改了 content.js / simulator.js 时需要
+npx netlify-cli deploy --prod --dir . --no-build
+```
+
+也可以在 Netlify 控制台把项目连接到 GitHub 仓库 `main` 分支，之后 `git push` 自动部署。若使用 Git 集成，构建命令留空，publish directory 设为 `.`（仓库内已包含 `netlify.toml`）。
+
+> 备注：开发期间曾尝试 GitHub Pages，但该仓库的 GitHub Actions runner 长时间处于 `queued`，因此最终选用 Netlify 托管；`.nojekyll` 保留用于兼容其他静态托管。
 
 ## 建议的简历表述
 
 > **《余烬账簿》｜个人原创数值卡牌原型（AI 辅助开发）**  
 > 使用 HTML / CSS / JS 并在 AI 辅助下完成可玩牌局；设计能量、护盾、灼痕衰减与 14 张差异化卡牌。  
 > 搭建与牌局同源的自动模拟器，500 局固定种子通关率 76.4%，定位终局压力后置与灼痕伤害贡献 52.7%；实现参数沙盒验证敏感度。  
-> 在线试玩：<https://hysonw.github.io/ember-ledger/>　｜　源码：<https://github.com/HysonW/ember-ledger>
+> 在线试玩：<https://hysonw-ember-ledger.netlify.app/>　｜　源码：<https://github.com/HysonW/ember-ledger>
 
 以上是可放入简历的项目条目。请务必等链接上线并实际能打开后再写进简历；面试要能解释三条规则：伤害顺序、灼痕衰减、每点能量的价值锚点。更多口径见 [docs/RESUME_BLURB.md](docs/RESUME_BLURB.md)。
 
